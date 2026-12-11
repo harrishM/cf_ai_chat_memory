@@ -1,0 +1,30 @@
+name = "cf-ai-chat-memory"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Workers AI binding (Llama 3.3 runs here)
+[ai]
+binding = "AI"
+
+# One Durable Object instance per chat session
+[[durable_objects.bindings]]
+name = "CHAT_SESSION"
+class_name = "ChatSession"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatSession"]
+
+# Workflow that folds older messages into long term memory
+[[workflows]]
+name = "summarize-memory"
+binding = "SUMMARIZE_WORKFLOW"
+class_name = "SummarizeWorkflow"
+
+[vars]
+# Origin of the Pages front end. "*" is fine for the demo; set your pages.dev URL in production.
+ALLOWED_ORIGIN = "*"
+
+[observability]
+enabled = true

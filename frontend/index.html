@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cf_ai_chat_memory</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="top">
+        <div>
+          <h1>AI Chat with Memory</h1>
+          <p class="sub">Llama 3.3 on Workers AI · Durable Objects · Workflows</p>
+        </div>
+        <button id="clear" type="button" class="secondary">Clear chat</button>
+      </header>
+
+      <details id="memory-box" class="memory" hidden>
+        <summary>Long term memory</summary>
+        <pre id="memory"></pre>
+      </details>
+
+      <section id="messages" class="messages" aria-live="polite"></section>
+
+      <p id="status" class="status" role="status"></p>
+
+      <form id="composer" class="composer">
+        <textarea id="input" rows="2" maxlength="2000" placeholder="Ask anything. Enter to send, Shift+Enter for a new line." required></textarea>
+        <button id="send" type="submit">Send</button>
+      </form>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
